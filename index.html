@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Santa Talk</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="apple-mobile-web-app-title" content="Santa Talk">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-screen="home">
+
+<main id="home" class="screen">
+  <h1>Who do you want to talk to?</h1>
+  <div class="house">
+    <div class="roof" aria-hidden="true"></div>
+    <div id="windows" class="windows"></div>
+  </div>
+</main>
+
+<main id="talk" class="screen" hidden>
+  <nav class="bar">
+    <button id="back" class="round" aria-label="Go home">🏠</button>
+    <div id="activities" class="activities" role="group" aria-label="What to do"></div>
+    <div id="stars" class="stars" role="img" aria-label="0 stars"></div>
+  </nav>
+  <div id="stage" class="stage"></div>
+  <section class="panel">
+    <div class="bubble">
+      <p id="line" aria-live="polite"></p>
+      <button id="again" class="round small" aria-label="Say it again">🔊</button>
+    </div>
+    <div id="choices" class="choices"></div>
+    <div class="microw">
+      <button id="mic" class="mic" aria-label="Talk">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="24" rx="7" fill="currentColor"/><path d="M10 22a14 14 0 0 0 28 0M24 36v7M16 43h16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+      </button>
+      <p id="heard" class="heard" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<main id="done" class="screen" hidden>
+  <div id="doneFigure" class="donefigure"></div>
+  <h1>Bye bye! See you soon!</h1>
+  <button id="unlock" class="hold">Grown-ups: hold to play again</button>
+</main>
+
+<button id="parents" class="hold parents">Grown-ups: hold<span id="flag" hidden> ❗</span></button>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<dialog id="settings">
+  <form method="dialog">
+    <header><h2>For grown-ups</h2><button class="close">Close</button></header>
+    <p id="aiStatus" class="status"></p>
+    <div class="fields">
+      <label>Child's nickname (optional)<input id="childName" maxlength="20" autocomplete="off"></label>
+      <label>English level
+        <select id="level"><option value="tiny">Just starting: tiny sentences</option><option value="short">Knows some: short sentences</option></select></label>
+      <label>Talking speed
+        <select id="speed"><option value="0.9">A little slow</option><option value="1">Normal</option></select></label>
+      <label>Play time
+        <select id="minutes"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="0">No limit</option></select></label>
+    </div>
+    <label class="check"><input type="checkbox" id="autoListen"> Turn the microphone on by itself after each question</label>
+    <p id="voiceNote" class="note"></p>
+    <h3>Voices</h3>
+    <p class="note">Tap ▶ to listen. The most natural voices have a ★.</p>
+    <div id="voices" class="voices"></div>
+    <h3>What was said</h3>
+    <div id="log" class="log"></div>
+    <button type="button" id="clearLog" class="plain">Delete this history</button>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
